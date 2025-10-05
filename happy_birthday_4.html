@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐，我的爱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+        
+        .cake-page {
+            opacity: 1;
+            z-index: 10;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+        
+        .fireworks-page {
+            opacity: 0;
+            z-index: 5;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #16213e 100%);
+        }
+        
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin-bottom: 30px;
+        }
+        
+        .cake {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 120px;
+            background: #ffccd5;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            width: 200px;
+            height: 40px;
+            background: #ffb6c1;
+            border-radius: 10px;
+        }
+        
+        .cake::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 30px;
+            width: 160px;
+            height: 30px;
+            background: #ff8fa3;
+            border-radius: 8px;
+        }
+        
+        .cake-base {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 20px;
+            background: #e6a2af;
+            border-radius: 10px;
+        }
+        
+        .candles {
+            position: absolute;
+            top: -80px; /* 调整蜡烛位置，使其看起来插在蛋糕上 */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+        }
+        
+        .candle {
+            width: 15px;
+            height: 60px;
+            background: linear-gradient(to right, #ff9999, #ffffff, #ff9999);
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 0 5px rgba(255, 153, 153, 0.5);
+        }
+        
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: #ff9900;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 10px #ff9900, 0 0 20px #ff5500;
+        }
+        
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+            100% { transform: translateX(-50%) scale(0.9); opacity: 0.8; }
+        }
+        
+        .name {
+            position: absolute;
+            top: -140px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: #ff3366;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            background: #ff3366;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,51,102,0.4);
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,51,102,0.6);
+        }
+        
+        .fireworks-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .message {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+        
+        .cake-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ff3366;
+            border-radius: 50%;
+        }
+        
+        .decoration:nth-child(1) { top: 10px; left: 30px; }
+        .decoration:nth-child(2) { top: 15px; right: 40px; }
+        .decoration:nth-child(3) { top: 40px; left: 20px; }
+        .decoration:nth-child(4) { top: 50px; right: 25px; }
+        .decoration:nth-child(5) { top: 70px; left: 35px; }
+        .decoration:nth-child(6) { top: 80px; right: 30px; }
+        
+        .firework-type {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 16px;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+            border-radius: 10px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <!-- 蛋糕页面 -->
+    <div class="page cake-page" id="cakePage">
+        <div class="cake-container">
+            <div class="name">亲爱的宝贝</div>
+            <div class="candles">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+            <div class="cake">
+                <div class="cake-decoration">
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                </div>
+            </div>
+            <div class="cake-base"></div>
+        </div>
+        <button class="btn" id="showFireworks">播放烟花</button>
+    </div>
+    
+    <!-- 烟花页面 -->
+    <div class="page fireworks-page" id="fireworksPage">
+        <canvas id="fireworksCanvas"></canvas>
+        <button class="back-btn" id="backToCake">返回蛋糕</button>
+        <div class="firework-type" id="fireworkType">烟花类型：常规</div>
+        <div class="message">祝亲爱的宝贝生日快乐，永远美丽！</div>
+    </div>
+
+    <script>
+        // 页面切换逻辑
+        const cakePage = document.getElementById('cakePage');
+        const fireworksPage = document.getElementById('fireworksPage');
+        const showFireworksBtn = document.getElementById('showFireworks');
+        const backToCakeBtn = document.getElementById('backToCake');
+        const fireworkTypeDisplay = document.getElementById('fireworkType');
+        
+        showFireworksBtn.addEventListener('click', function() {
+            cakePage.style.opacity = '0';
+            setTimeout(() => {
+                cakePage.style.zIndex = '5';
+                fireworksPage.style.opacity = '1';
+                fireworksPage.style.zIndex = '10';
+                startFireworks();
+                initAudio();
+            }, 500);
+        });
+        
+        backToCakeBtn.addEventListener('click', function() {
+            fireworksPage.style.opacity = '0';
+            setTimeout(() => {
+                fireworksPage.style.zIndex = '5';
+                cakePage.style.opacity = '1';
+                cakePage.style.zIndex = '10';
+                stopFireworks();
+            }, 500);
+        });
+        
+        // 烟花效果实现
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 设置canvas尺寸为窗口大小
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // 烟花粒子类
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.size = Math.random() * 3 + 1;
+                this.gravity = 0.05;
+            }
+            
+            update() {
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+            
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        // 上升阶段的烟花类
+        class RisingFirework {
+            constructor() {
+                this.x = Math.random() * (canvas.width - 100) + 50;
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height / 2) + 50;
+                this.speed = Math.random() * 3 + 2;
+                this.size = 3;
+                this.color = this.getRandomColor();
+                this.exploded = false;
+                // 随机选择爆炸类型
+                this.explosionType = Math.floor(Math.random() * 3); // 0: 常规, 1: 心形, 2: 玫瑰
+            }
+            
+            getRandomColor() {
+                const colors = [
+                    '#ff3366', '#ff9933', '#33ff66', 
+                    '#3399ff', '#cc33ff', '#ffff33'
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            update() {
+                if (!this.exploded) {
+                    this.y -= this.speed;
+                    
+                    // 绘制上升轨迹
+                    ctx.globalAlpha = 0.5;
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, canvas.height);
+                    ctx.lineTo(this.x, this.y);
+                    ctx.stroke();
+                    
+                    // 绘制上升的烟花
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // 检查是否到达目标高度
+                    if (this.y <= this.targetY) {
+                        this.exploded = true;
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        
+        let fireworks = [];
+        let risingFireworks = [];
+        let animationId;
+        let audioContext;
+        let oscillator;
+        let gainNode;
+        
+        function startFireworks() {
+            fireworks = [];
+            risingFireworks = [];
+            
+            function animate() {
+                ctx.fillStyle = 'rgba(26, 26, 46, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // 随机生成新的上升烟花
+                if (Math.random() < 0.05) {
+                    risingFireworks.push(new RisingFirework());
+                }
+                
+                // 更新和绘制上升烟花
+                for (let i = risingFireworks.length - 1; i >= 0; i--) {
+                    const firework = risingFireworks[i];
+                    const shouldExplode = firework.update();
+                    
+                    if (shouldExplode) {
+                        // 根据爆炸类型创建爆炸效果
+                        let fireworkInstance;
+                        switch(firework.explosionType) {
+                            case 0:
+                                fireworkInstance = new RegularFirework(firework.x, firework.y, firework.color);
+                                fireworkTypeDisplay.textContent = "烟花类型：常规";
+                                break;
+                            case 1:
+                                fireworkInstance = new HeartFirework(firework.x, firework.y, firework.color);
+                                fireworkTypeDisplay.textContent = "烟花类型：心形";
+                                break;
+                            case 2:
+                                fireworkInstance = new RoseFirework(firework.x, firework.y, firework.color);
+                                fireworkTypeDisplay.textContent = "烟花类型：玫瑰";
+                                break;
+                        }
+                        fireworks.push(fireworkInstance);
+                        // 播放爆炸声音
+                        playExplosionSound();
+                        risingFireworks.splice(i, 1);
+                    }
+                }
+                
+                // 更新和绘制爆炸烟花
+                fireworks.forEach((firework, index) => {
+                    firework.update();
+                    firework.draw();
+                    
+                    if (firework.particles.length === 0) {
+                        fireworks.splice(index, 1);
+                    }
+                });
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        // 常规爆炸烟花类 - 立即散开
+        class RegularFirework {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.particles = [];
+                this.color = color;
+                this.holdTime = 0; // 常规烟花不延迟
+                
+                // 创建爆炸粒子 - 常规圆形
+                for (let i = 0; i < 100; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+            
+            update() {
+                this.particles.forEach((particle, index) => {
+                    if (particle.alpha <= 0) {
+                        this.particles.splice(index, 1);
+                    } else {
+                        particle.update();
+                    }
+                });
+            }
+            
+            draw() {
+                this.particles.forEach(particle => {
+                    particle.draw();
+                });
+            }
+        }
+        
+        // 心形爆炸烟花类 - 延迟散开
+        class HeartFirework {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.particles = [];
+                this.color = color;
+                this.holdTime = 60; // 60帧，约1秒
+                this.holdParticles = [];
+                
+                // 创建心形粒子
+                for (let i = 0; i < 150; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    
+                    // 心形参数方程
+                    const t = angle;
+                    const heartX = 16 * Math.pow(Math.sin(t), 3);
+                    const heartY = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+                    
+                    // 缩放和调整位置
+                    const scale = 2;
+                    const particleX = this.x + heartX * scale;
+                    const particleY = this.y - heartY * scale;
+                    
+                    const particle = new Particle(particleX, particleY, this.color);
+                    // 为心形粒子添加更小的随机速度
+                    particle.velocity.x = (Math.random() - 0.5) * 4;
+                    particle.velocity.y = (Math.random() - 0.5) * 4;
+                    
+                    // 添加粒子到保持数组
+                    this.holdParticles.push({
+                        x: particleX,
+                        y: particleY,
+                        color: this.color,
+                        size: Math.random() * 3 + 1
+                    });
+                    
+                    this.particles.push(particle);
+                }
+            }
+            
+            update() {
+                if (this.holdTime > 0) {
+                    this.holdTime--;
+                    return; // 保持阶段不更新粒子
+                }
+                
+                this.particles.forEach((particle, index) => {
+                    if (particle.alpha <= 0) {
+                        this.particles.splice(index, 1);
+                    } else {
+                        particle.update();
+                    }
+                });
+            }
+            
+            draw() {
+                if (this.holdTime > 0) {
+                    // 绘制保持阶段的心形
+                    this.holdParticles.forEach(particle => {
+                        ctx.globalAlpha = 1;
+                        ctx.fillStyle = particle.color;
+                        ctx.beginPath();
+                        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                } else {
+                    // 绘制散开的粒子
+                    this.particles.forEach(particle => {
+                        particle.draw();
+                    });
+                }
+            }
+        }
+        
+        // 玫瑰爆炸烟花类 - 延迟散开
+        class RoseFirework {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.particles = [];
+                this.color = color;
+                this.holdTime = 60; // 60帧，约1秒
+                this.holdParticles = [];
+                
+                // 创建玫瑰粒子
+                for (let i = 0; i < 200; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = Math.random() * 70;
+                    
+                    // 玫瑰参数方程
+                    const k = 5; // 花瓣数量
+                    const roseX = Math.cos(k * angle) * Math.cos(angle) * radius;
+                    const roseY = Math.cos(k * angle) * Math.sin(angle) * radius;
+                    
+                    const particleX = this.x + roseX;
+                    const particleY = this.y + roseY;
+                    
+                    const particle = new Particle(particleX, particleY, this.color);
+                    // 为玫瑰粒子添加更小的随机速度
+                    particle.velocity.x = (Math.random() - 0.5) * 3;
+                    particle.velocity.y = (Math.random() - 0.5) * 3;
+                    
+                    // 添加粒子到保持数组
+                    this.holdParticles.push({
+                        x: particleX,
+                        y: particleY,
+                        color: this.color,
+                        size: Math.random() * 3 + 1
+                    });
+                    
+                    this.particles.push(particle);
+                }
+            }
+            
+            update() {
+                if (this.holdTime > 0) {
+                    this.holdTime--;
+                    return; // 保持阶段不更新粒子
+                }
+                
+                this.particles.forEach((particle, index) => {
+                    if (particle.alpha <= 0) {
+                        this.particles.splice(index, 1);
+                    } else {
+                        particle.update();
+                    }
+                });
+            }
+            
+            draw() {
+                if (this.holdTime > 0) {
+                    // 绘制保持阶段的玫瑰
+                    this.holdParticles.forEach(particle => {
+                        ctx.globalAlpha = 1;
+                        ctx.fillStyle = particle.color;
+                        ctx.beginPath();
+                        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                } else {
+                    // 绘制散开的粒子
+                    this.particles.forEach(particle => {
+                        particle.draw();
+                    });
+                }
+            }
+        }
+        
+        function stopFireworks() {
+            cancelAnimationFrame(animationId);
+        }
+        
+        // 音频处理
+        function initAudio() {
+            try {
+                // 创建音频上下文
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // 创建增益节点控制音量
+                gainNode = audioContext.createGain();
+                gainNode.gain.value = 0.3;
+                gainNode.connect(audioContext.destination);
+            } catch (e) {
+                console.log("音频初始化失败:", e);
+            }
+        }
+        
+        function playExplosionSound() {
+            if (!audioContext) return;
+            
+            // 创建振荡器
+            oscillator = audioContext.createOscillator();
+            oscillator.connect(gainNode);
+            
+            // 设置爆炸声音参数
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.setValueAtTime(100, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+            
+            // 设置音量包络
+            const envelope = audioContext.createGain();
+            envelope.connect(gainNode);
+            envelope.gain.setValueAtTime(0.5, audioContext.currentTime);
+            envelope.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+            
+            oscillator.connect(envelope);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+        
+        // 初始化页面
+        function initializePage() {
+            // 可以在这里添加个性化内容
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', initializePage);
+    </script>
+</body>
+</html>
